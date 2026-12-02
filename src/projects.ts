@@ -61,7 +61,7 @@ export const projects: Project[] = [
     caseStudies: [
       { title: '태블릿에서 조작 기록 답변이 전송되지 않음', problem: '웹에서 되던 Blob 첨부가 Android의 FormData에서 거절됨', implementation: '조작 기록을 임시 파일로 저장해 uri로 첨부\n전송 뒤 파일을 정리하고 기기·테스트로 확인' },
       { title: '서버 재시작 중 화면마다 다른 오류가 나타남', problem: '게이트웨이 오류 하나만으로 점검 상태를 판단하면 오탐 가능', implementation: '서버 상태를 재확인해 점검 화면을 표시\n복구 뒤 실패한 조회만 다시 요청' },
-      { title: '태블릿 키보드가 입력칸을 가림', problem: '화면 끝까지 그리는 Android 환경에서 키보드가 떠도 앱 영역이 줄지 않음', implementation: '키보드가 가리는 높이를 재는 공통 훅 구현\n입력 영역에 여백을 주어 기기에서 표시 확인' },
+      { title: '성공인지 실패인지 알 수 없는 요청의 처리', problem: '실패로 보인 답변이 서버에는 저장되거나, 재시도로 같은 작업이 두 번 처리될 수 있음', implementation: '서버의 실제 상태를 다시 확인해 화면에 반영\n퀘스트 배포·코인 지급에 멱등 키 적용' },
     ],
   },
 ].reverse();
