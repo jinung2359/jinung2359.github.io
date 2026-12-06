@@ -47,7 +47,7 @@ function App() {
       <section className="hero">
         <div className="hero-kicker"><span>FRONTEND DEVELOPER</span><span>PORTFOLIO / 2026</span></div>
         <div className="hero-layout">
-          <div className="hero-copy"><h1>아이디어를 화면으로.<br/><span>화면을 경험으로.</span></h1><p>사용자가 어떤 상황에서도 다음 행동을 알 수 있도록,<br className="desktop-break"/> 예외까지 살피며 화면의 흐름을 설계합니다.</p></div>
+          <div className="hero-copy"><h1>아이디어를 화면으로.<br/><span>화면을 경험으로.</span></h1><p>예외 상황에서도 다음 행동이 보이는 화면 설계.</p></div>
           <article className="profile-card" id="about">
             <button className="profile-card-main" type="button" aria-label="이진웅 프로필 자세히 보기" aria-haspopup="dialog" aria-controls="profile-dialog" onClick={() => profileDialogRef.current?.showModal()}>
               <span className="profile-card-eyebrow"><span>JINUNG · FRONTEND</span><span>2026</span></span>
@@ -62,8 +62,8 @@ function App() {
         <div className="profile-dialog-layout">
           <div className="profile-dialog-content">
             <span className="profile-dialog-kicker">ABOUT · LEE JINUNG</span>
-            <h2>안녕하세요,<br/>이진웅입니다.</h2>
-            <p className="profile-dialog-lead">사용자가 막히지 않도록, 다양한 상황의 흐름을 끝까지 살핍니다.</p>
+            <h2>이진웅</h2>
+            <p className="profile-dialog-lead">예외 상황과 오류 복구까지 살피는 프론트엔드 개발자.</p>
             <dl className="profile-dialog-facts"><div><dt>생년월일</dt><dd>2000.03.27</dd></div><div><dt>학력</dt><dd>건국대학교 수학과</dd></div><div><dt>수상</dt><dd><span>삼성 청년 SW/AI 아카데미 1학기 성적우수상</span><span>삼성 청년 SW/AI 아카데미 2학기 특화 프로젝트 최우수상</span></dd></div></dl>
             <div className="profile-dialog-contact">
               <a href="https://github.com/jinung2359" target="_blank" rel="noreferrer">github.com/jinung2359</a>

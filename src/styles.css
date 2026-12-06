@@ -95,6 +95,8 @@
 .project-showcase .case-content:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .showcase-image-description{padding-top:7px;max-width:900px}
 .showcase-image-description>p:last-child{font-size:14px;line-height:1.8;color:#45515b;margin:10px 0 0}
+.showcase-contribution{display:flex;align-items:baseline;gap:8px 14px;margin:10px 0 0;padding:12px 16px;border-left:3px solid var(--blue);border-radius:4px;background:#edf1ff;color:#182026;font-size:15px;font-weight:600;text-align:left}
+.showcase-contribution strong{flex:none;color:var(--blue);font-size:13px}
 @media(max-width:760px){
   .detail-hero{min-height:210px;padding:26px 24px}
   .detail-hero h1{font-size:48px}
@@ -224,4 +226,6 @@
 .project-preview-geomate,.geomate .web-stage{background:#e8f3f9}
 .gallery-controls{align-items:flex-start}
 .gallery-controls .image-options{flex:1;min-width:0}
+.gallery-suboptions{margin-top:12px;padding-left:12px;border-left:2px solid var(--line)}
+.gallery-suboptions button[aria-pressed=true]{background:#e9edff;border-color:var(--blue);color:var(--blue)}
 .gallery-controls .counter{flex:0 0 auto;min-width:5ch;padding-top:9px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
