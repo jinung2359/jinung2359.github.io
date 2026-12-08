@@ -64,7 +64,7 @@ function App() {
             <span className="profile-dialog-kicker">ABOUT · LEE JINUNG</span>
             <h2>이진웅</h2>
             <p className="profile-dialog-lead">예외 상황과 오류 복구까지 살피는 프론트엔드 개발자.</p>
-            <dl className="profile-dialog-facts"><div><dt>생년월일</dt><dd>2000.03.27</dd></div><div><dt>학력</dt><dd>건국대학교 수학과</dd></div><div><dt>수상</dt><dd><span>삼성 청년 SW/AI 아카데미 1학기 성적우수상</span><span>삼성 청년 SW/AI 아카데미 2학기 특화 프로젝트 최우수상</span></dd></div></dl>
+            <dl className="profile-dialog-facts"><div><dt>생년월일</dt><dd>2000.03.27</dd></div><div><dt>학력</dt><dd>건국대학교 수학과</dd></div><div><dt>수상</dt><dd><span>삼성 청년 SW/AI 아카데미 1학기 성적우수상</span><span>삼성 청년 SW/AI 아카데미 2학기 특화 프로젝트 우수상</span><span>삼성 청년 SW/AI 아카데미 2학기 자율 프로젝트 최우수상</span></dd></div></dl>
             <div className="profile-dialog-contact">
               <a href="https://github.com/jinung2359" target="_blank" rel="noreferrer">github.com/jinung2359</a>
               <a href="mailto:jinung2359@gmail.com">jinung2359@gmail.com</a>
