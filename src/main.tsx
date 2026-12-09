@@ -11,7 +11,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <img src={project.thumbnail} alt={`${project.name} 프로젝트 썸네일`} />
       <span>프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
     </a>
-    <div className="project-summary-copy"><p>{project.description}</p><span>{project.tagline}</span></div>
+    <div className="project-summary-copy"><p>{project.description}</p>{project.tagline && <span>{project.tagline}</span>}</div>
   </article>;
 }
 

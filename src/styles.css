@@ -124,6 +124,8 @@
 @media(max-width:760px){.detail-hero,.detail-hero-dodam{min-height:0;padding:10px 0 30px}.detail-hero h1{margin:7px 0}}
 
 .context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.project-goal{margin:24px 0 0;padding:12px 16px;border-left:3px solid var(--blue);background:#edf1ff;font-size:14px}
+.project-goal strong{margin-right:8px;color:var(--blue)}
 .context-item,.feature-item{border-top:1px solid var(--line);padding-top:20px}
 .context-item>span,.role-item>span{font-size:12px;font-weight:700;color:var(--blue)}
 .context-item h3,.feature-item h3,.role-item h3{font-size:20px;letter-spacing:-.04em;line-height:1.45;margin:12px 0 8px}

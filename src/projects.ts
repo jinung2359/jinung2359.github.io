@@ -1,5 +1,5 @@
 export type ProjectImage = { src: string; label: string; alt: string; note?: string; group?: string };
-export type Project = { id: string; name: string; category: string; date: string; thumbnail: string; tagline: string; description: string; tags: string[]; images: ProjectImage[]; contributions: string[]; caseStudies: { title: string; problem: string; implementation: string }[] };
+export type Project = { id: string; name: string; category: string; date: string; thumbnail: string; tagline?: string; description: string; tags: string[]; images: ProjectImage[]; contributions: string[]; caseStudies: { title: string; problem: string; implementation: string }[] };
 export const projects: Project[] = [
   {
     id: 'ait', name: 'Ait', category: 'WEB APPLICATION', date: '2026.07 – 2026.08', thumbnail: 'images/ait-thumbnail.png',
@@ -22,8 +22,7 @@ export const projects: Project[] = [
   },
   {
     id: 'dodam', name: 'Dodam', category: 'MOBILE APPLICATION', date: '2026.08 – 2026.09', thumbnail: 'images/dodam-thumbnail.png',
-    tagline: '금융 행동에 따라 달라지는 목표 달성일',
-    description: '자산과 소비를 살펴보고, 금융 진단에서 AI 상담으로 이어지는 청년 금융 코치 앱.',
+    description: '소비·저축 계획을 바꿔 보며 금융 목표의 달성 예상일을 비교하는 청년 금융 코치.',
     tags: ['React Native', 'Expo', 'TypeScript', 'Expo Router'],
     images: [
       { src: 'images/dodam-home-screen.png', label: '홈', alt: '도담 홈의 목표 카드, 월 지출과 데일리 브리핑 진입 화면', note: '홈 UI 구현과 목표·브리핑·소비 데이터 연동' },
@@ -42,8 +41,7 @@ export const projects: Project[] = [
   },
   {
     id: 'geomate', name: 'Geomate', category: 'TABLET & WEB APPLICATION', date: '2026.10 – 2026.11', thumbnail: 'images/geomate-cover-public.png',
-    tagline: '도형을 직접 만지며 이해하는 기하 학습',
-    description: '학생이 태블릿에서 도형을 돌리고 펼치며 탐구하고, 선생님과 함께 학습을 이어가는 기하 학습 서비스.',
+    description: '학생들이 도형을 더 쉽게 이해할 수 있도록 돕는 학습 보조 도구',
     tags: ['TypeScript', 'React Native', 'Expo', 'TanStack Query', 'Zustand', 'React · Vite'],
     images: [
       { src: 'images/geomate-student-home-public.png', label: '학생 홈', alt: '예제와 내 문제, 복습과 문제함이 보이는 지오메이트 학생 홈' },

@@ -4,6 +4,7 @@ import { ProjectShowcase } from './ProjectShowcase';
 
 type DetailContent = {
   overview: string;
+  goal: string;
   journey: { step: string; title: string; detail: string }[];
   background?: { title: string; detail: string }[];
   features?: { title: string; detail: string }[];
@@ -15,6 +16,7 @@ type DetailContent = {
 const content: Record<string, DetailContent> = {
   ait: {
     overview: '개인 연습과 팀 스터디를 연결한 개발자 면접 준비 웹 서비스. 이력서·자기소개서·GitHub 저장소를 바탕으로 AI 질문 생성. 음성 답변과 비언어 정보를 담은 리포트, 화상 스터디와 상호 평가, 대시보드의 면접 기록과 점수 추이 제공.',
+    goal: '지원자에게 맞는 질문으로 연습하고, AI 리포트와 스터디원 피드백을 다음 연습에 활용하는 면접 준비 흐름 제공.',
     background: [
       { title: '흩어진 준비 과정', detail: '스터디 모집부터 화상 연습, 자료 공유, 피드백까지 한 서비스로 연결.' },
       { title: '내 경험에 맞는 질문', detail: '지원자의 서류와 GitHub 프로젝트를 참고해 개인 경험에 맞는 질문 생성.' },
@@ -54,7 +56,8 @@ const content: Record<string, DetailContent> = {
     ],
   },
   dodam: {
-    overview: '금융 목표를 기준으로 자산·소비·대출·예적금 데이터를 살펴보는 개인 금융 코치 앱. SSAFY 교육용 금융망 데이터를 기반으로 현황 확인, 진단, 시뮬레이션, AI 상담, 실행 이후의 변화 확인까지 연결.',
+    overview: '금융 목표를 설정하고 과거의 나의 소비 데이터와 자산 데이터를 분석해 나의 ‘금융 비효율’을 찾아 알려주고, 시뮬레이션과 AI 상담을 통해 나의 행동 변화에 따른 목표 달성일의 변화를 눈으로 보게 해줌으로써 행동 변화를 유도하는 금융 코칭 앱.',
+    goal: '나의 비효율적인 금융 습관을 찾아주고 더 나은 금융 생활을 유도하는 코칭 제공',
     background: [
       { title: '목표와 떨어진 금융 현황', detail: '자산·소비 내역만으로는 목표 달성 가능성을 판단하기 어려운 상황. 목표 금액과 시점을 기준으로 금융 현황 해석.' },
       { title: '개선 행동의 우선순위', detail: '소비·대출금리·저축액 변경이 목표 달성 예상일에 미치는 영향 비교.' },
@@ -97,7 +100,8 @@ const content: Record<string, DetailContent> = {
     ],
   },
   geomate: {
-    overview: '태블릿에서 도형을 직접 돌리고 펼치고 그리며 기하를 탐구하는 학습 서비스. 학생은 AI가 문제 사진에서 읽은 조건을 확인하고 도형과 힌트를 탐구해 답 제출. 선생님은 클래스 운영과 퀘스트·피드백 제공. 관리자 웹에서는 해석 오류 신고와 계정·반 관리.',
+    overview: '평면에 표현된 입체도형을 머릿속으로 상상하기 어려운 학생들을 위한 태블릿 기반 기하 학습 서비스. 학생이 도형 문제를 촬영하거나 등록하면 문제 속 입체도형을 3D 모델로 시각화함. 학생은 도형을 직접 회전하거나 전개도를 접고 펼치며, 도형을 잘라 단면을 확인하는 등 다양한 조작을 통해 입체도형의 구조와 성질을 직관적으로 이해할 수 있음.',
+    goal: '도형을 어려워하는 학생들에게 도형에 대한 접근 방식과 풀이 능력을 스스로 기르는 학습 공간 제공',
     background: [
       { title: '눈으로만 보는 기하의 한계', detail: '입체도형의 회전과 전개도 접기를 머릿속으로만 그리기 어려운 문제. 해설을 읽기 전에 학생이 도형을 직접 조작할 공간 마련.' },
       { title: '문제에서 탐구로', detail: '사진에서 읽은 문제 조건을 원본과 비교하고, 도형 조작과 단계별 힌트로 풀이를 탐색하는 흐름 구성.' },
@@ -154,11 +158,11 @@ export function ProjectDetail({ project }: { project: Project }) {
   return <main id="main" className="container detail-page">
     <nav className="detail-breadcrumb" aria-label="현재 위치"><a href="#work">프로젝트</a><span aria-hidden="true">/</span><span>{project.name}</span></nav>
     <section className={`detail-hero detail-hero-${project.id}`}>
-      <div className="detail-hero-copy"><span className="label">{project.category} · {project.date}</span><h1>{project.name}</h1><p>{isAit ? '나만의 맞춤 면접 연습 공간' : project.tagline}</p></div>
+      <div className="detail-hero-copy"><span className="label">{project.category} · {project.date}</span><h1>{project.name}</h1><p>{isAit ? '나만의 맞춤 면접 연습 공간' : project.description}</p></div>
     </section>
-    <ProjectShowcase project={project} screens={detail.screens} />
     <section className="detail-overview detail-section"><div><span className="label">PROJECT OVERVIEW</span><h2>프로젝트 개요</h2><div className="tags overview-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><div className="overview-body"><p>{detail.overview}</p></div></section>
-    {detail.background && <section className="detail-section"><div className="detail-section-heading"><span className="label">WHY {project.name.toUpperCase()}</span><h2>개발 배경</h2></div><div className="context-grid">{detail.background.map((item, index) => <article className="context-item" key={item.title}><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div></section>}
+    {detail.background && <section className="detail-section"><div className="detail-section-heading"><span className="label">WHY {project.name.toUpperCase()}</span><h2>개발 배경과 목표</h2></div><div className="context-grid">{detail.background.map((item, index) => <article className="context-item" key={item.title}><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div><p className="project-goal"><strong>목표</strong> {detail.goal}</p></section>}
+    <ProjectShowcase project={project} screens={detail.screens} />
     {detail.features && <section className="detail-section"><div className="detail-section-heading"><span className="label">SERVICE FEATURES</span><h2>주요 기능</h2></div><div className="feature-grid">{detail.features.map(item => <article className="feature-item" key={item.title}><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div></section>}
     {detail.roles && <section className="detail-section"><div className="detail-section-heading"><span className="label">MY ROLE · FRONTEND</span><h2>담당 역할</h2></div><div className="role-list">{detail.roles.map((item, index) => <article className="role-item" key={item.title}><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div></section>}
     {!detail.features && <section className="detail-section"><div className="detail-section-heading"><span className="label">USER FLOW</span><h2>사용자 흐름과 담당 영역</h2></div><div className="journey-grid">{detail.journey.map(step => <div className="journey-step" key={step.step}><span>{step.step}</span><h3>{step.title}</h3><p>{step.detail}</p></div>)}</div></section>}
